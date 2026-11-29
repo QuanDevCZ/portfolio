@@ -6,7 +6,7 @@ if (window.TopoBackground) {
     speed: 0.6,
     seed: 26,
     labels: true,
-    avoid: '.card, .section-head, .footer',
+    avoid: '.panel, .footer',
     pointerTarget: window,
   });
 }
@@ -42,6 +42,15 @@ function setMorph(m, open) {
 }
 
 const closeAll = () => morphs.forEach(m => setMorph(m, false));
+
+// Nav "about": scroll to the top and open the About panel (same as its button).
+document.querySelector('.nav-about').addEventListener('click', e => {
+  e.preventDefault();
+  e.stopPropagation(); // the click-outside handler below would close it again
+  window.scrollTo({ top: 0 });
+  setMorph(morphs[1], false);
+  setMorph(morphs[0], true);
+});
 
 morphs.forEach(m => {
   m.btn.addEventListener('click', e => {

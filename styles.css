@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #0A0A0A;                     /* page */
-  --card: rgba(20, 20, 20, .78);     /* boxes: a little see-through, the map shows behind */
+  --card: rgba(17, 17, 17, .9);      /* the panel: nearly solid, the map shows faintly behind */
   --card-solid: #141414;
   --raise: #1E1E1E;                  /* tiles, hovered rows: one step lighter than a box */
   --field: #0E0E0E;                  /* inputs: one step darker, reads as inset */
@@ -12,7 +12,8 @@
   --topo: #9A9A9A;                   /* contour line colour */
   --gap: 12px; /* the one gap: screen edge <-> box, box <-> box (phones) */
   --ph: #1F1F1F;
-  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-card: 16px;
   --radius-btn: 14px;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --spring: cubic-bezier(.34, 1.4, .64, 1);
@@ -35,7 +36,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -66,21 +67,65 @@ a { color: inherit; text-decoration: none; }
   max-width: calc(640px + 32px);
   margin: 0 auto;
   padding: 72px 16px 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
 }
 
-.card {
+/* One connected panel (Biofolio style): sections joined by dashed dividers.
+   No overflow:hidden here, it would break the sticky nav. */
+.panel {
   background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+.section { padding: 32px; scroll-margin-top: 72px; }
+.section + .section { border-top: 1px dashed var(--line); }
+.panel > :last-child { border-radius: 0 0 var(--radius-panel) var(--radius-panel); }
+
+/* Nav (hipuku style): sticky first row of the panel */
+.nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: 56px; padding: 0 20px;
+  background: rgba(17, 17, 17, .85);
   -webkit-backdrop-filter: blur(10px);
           backdrop-filter: blur(10px);
+  border-bottom: 1px dashed var(--line);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.nav-badge {
+  font: 500 10px/1 ui-monospace, "SF Mono", Consolas, monospace;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted);
+  background: var(--raise); border: 1px solid var(--line); border-radius: 6px;
+  padding: 4px 6px;
+}
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-link { font-size: 14px; color: var(--muted); transition: color .2s var(--ease); }
+.nav-link:hover { color: var(--ink); }
+.nav-sep { width: 1px; height: 16px; background: var(--line); }
+.nav-icons { display: flex; gap: 4px; margin: 0 -6px; }
+.nav-icons a {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border-radius: 10px; color: var(--muted);
+  transition: color .2s var(--ease), background .2s var(--ease);
+}
+.nav-icons a:hover { color: var(--ink); background: var(--raise); }
+.nav-icons .icon { width: 16px; height: 16px; }
+
+.h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+.h-chip {
+  width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  color: var(--muted);
+}
+.h-chip .icon { width: 14px; height: 14px; }
+
+/* Project tiles: cards inside the panel */
+.card {
+  background: rgba(255, 255, 255, .025);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  padding: 24px;
 }
-
-.h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
 
 /* Hero */
 .hero {
@@ -213,7 +258,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Rows (Currently building) */
-.card > .h2 { margin-bottom: 16px; }
+.section > .h2 { margin-bottom: 16px; }
 .row {
   display: flex; align-items: center; gap: 14px;
   padding: 10px; margin: 0 -10px;
@@ -231,7 +276,7 @@ a { color: inherit; text-decoration: none; }
 /* Recent projects */
 .section-head {
   display: flex; align-items: center; justify-content: space-between;
-  margin: 0 4px var(--gap);
+  margin: 0 0 16px;
 }
 .pill {
   font-size: 13px; padding: 6px 12px;
@@ -245,7 +290,7 @@ a { color: inherit; text-decoration: none; }
   padding: 12px 12px 18px;
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.project:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.project:hover { transform: translateY(-2px); box-shadow: var(--shadow); background: rgba(255, 255, 255, .045); }
 .shot { aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 12px; display: block; box-shadow: 0 0 0 1px var(--line); width: 100%; height: auto; object-fit: cover; object-position: top; }
 .project .row-title, .project .row-desc { padding: 0 4px; }
 
@@ -302,8 +347,11 @@ a { color: inherit; text-decoration: none; }
 /* Phone */
 @media (max-width: 560px) {
   .page { padding: var(--gap) var(--gap) 0; }
-  .card { padding: 20px; }
+  .section { padding: 24px 20px; }
   .hero { padding: 36px 20px 32px; }
+  .nav { padding: 0 16px; }
+  .nav-badge, .nav-sep, .nav-icons { display: none; }
+  .nav-right { gap: 16px; }
   .name, .status { font-size: 28px; }
   .tile { width: 44px; height: 44px; border-radius: 12px; }
   .actions > .contact { margin-left: 6px; }
@@ -315,6 +363,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
