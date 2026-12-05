@@ -89,14 +89,32 @@
       </div>
     </section>
 
-    <!-- 5: Currently building -->
-    <section class="section reveal">
-      <h2 class="h2"><span class="h-chip"><svg class="icon"><use href="#i-spark"/></svg></span>Currently building</h2>
-      <a class="row" href="https://github.com/QuanDevCZ/resold-" target="_blank" rel="noopener">
-        <img class="thumb" src="assets/oos.png" alt="" width="48" height="48">
-        <span class="row-body"><span class="row-title">OOS</span><span class="row-desc">Ticket sales tracker. Logs every lot and sale, works out profit per month.</span></span>
-        <svg class="icon arrow"><use href="#i-arrow"/></svg>
-      </a>
+    <!-- 5: Client work, case study -->
+    <section class="section reveal" id="case">
+      <h2 class="h2"><span class="h-chip"><svg class="icon"><use href="#i-spark"/></svg></span>Client work</h2>
+      <article class="card case">
+        <img class="shot case-shot ph" src="assets/projects/ticket-tracker.jpg" alt="Ticket tracker dashboard on a phone: monthly profit chart, revenue, ROI and tickets sold" width="1600" height="1200" loading="lazy">
+        <div class="case-head">
+          <img class="thumb" src="assets/oos.png" alt="" width="48" height="48">
+          <div class="row-body">
+            <span class="row-title">OOS · Ticket tracker</span>
+            <span class="row-desc">A phone app for a ticket reseller, built for a client.</span>
+          </div>
+        </div>
+        <dl class="case-grid">
+          <div><dt>The problem</dt><dd>My friend resells concert and sports tickets. Every lot, sale and payout lived in a spreadsheet, so he only knew his real profit at the end of the month.</dd></div>
+          <div><dt>What I built</dt><dd>An app he installs from the browser. He logs a lot in seconds, records each sale and sees profit per month on one screen. It reads his ticket emails and suggests entries, works offline and syncs between his phone and laptop.</dd></div>
+          <div><dt>Why I took it</dt><dd>A real problem with real money behind it, for someone other than me. He asked for changes as he used it, and I shipped them.</dd></div>
+          <div><dt>What he got</dt><dd>One place for every ticket. Profit, ROI and unsold stock at a glance, and no more spreadsheet session at the end of the month.</dd></div>
+        </dl>
+        <ul class="case-tags" aria-label="Built with">
+          <li>Installable phone app</li><li>Supabase sync</li><li>Gmail import</li><li>Works offline</li><li>16 tests</li>
+        </ul>
+        <div class="case-links">
+          <a class="pill" href="https://quandevcz.github.io/resold-/" target="_blank" rel="noopener">Live demo</a>
+          <span class="case-note">Opens with demo data. The real numbers are private.</span>
+        </div>
+      </article>
     </section>
 
     <!-- 6: Recent projects -->
@@ -110,6 +128,21 @@
         <a class="card project" href="https://quandevcz.github.io/elektrolab/case-study.html" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/elektrolab.jpg" alt="Elektrolab: field lines between two charged plates in 3D" width="960" height="720" loading="lazy"><span class="row-title">Elektrolab</span><span class="row-desc">3D electrostatics lab built to match my physics class. Every notebook example is a passing test.</span></a>
         <a class="card project" href="https://quandevcz.github.io/hand-gesture-instrument/" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/chord-hands.jpg" alt="Chord Hands start screen" width="800" height="600" loading="lazy"><span class="row-title">Chord Hands</span><span class="row-desc">Play chords with your hands through the webcam.</span></a>
         <a class="card project" href="https://quandevcz.github.io/night-racer/" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/night-racer.jpg" alt="Night Racer start screen over a neon city" width="960" height="720" loading="lazy"><span class="row-title">Night Racer</span><span class="row-desc">A 3D racing game through a night city, right in the browser.</span></a>
+      </div>
+    </section>
+
+    <!-- 6b: Testimonials -->
+    <section class="section reveal" id="kind-words">
+      <h2 class="h2"><span class="h-chip"><svg class="icon"><use href="#i-chat"/></svg></span>Kind words</h2>
+      <div class="quotes">
+        <figure class="card quote">
+          <blockquote>I used to do my numbers in a spreadsheet at the end of every month. Now I log a sale in ten seconds and I always know where I stand. Quan built exactly what I needed and kept improving it whenever I asked.</blockquote>
+          <figcaption><span class="q-avatar" aria-hidden="true">T</span><span class="row-body"><span class="row-title">Ticket reseller</span><span class="row-desc">Client · OOS ticket tracker</span></span></figcaption>
+        </figure>
+        <figure class="card quote">
+          <blockquote>The new website finally looks like us. Our own food photos, the whole menu and the sauna prices, all easy to find on a phone. When the menu changes, it is updated in minutes.</blockquote>
+          <figcaption><span class="q-avatar" aria-hidden="true">S</span><span class="row-body"><span class="row-title">Owner</span><span class="row-desc">Restaurace Sauna Asia</span></span></figcaption>
+        </figure>
       </div>
     </section>
 
