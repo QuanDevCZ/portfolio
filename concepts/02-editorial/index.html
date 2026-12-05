@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 02 · Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Concept 02 "Editorial": light paper, a big serif statement, numbered index of work with a
+   hover preview, the case study told like a magazine feature. Reads grown-up and trustworthy. */
+:root { --paper:#f3f0ea; --ink:#141412; --mut:#77746c; --line:#d9d4c9; --acc:#c2410c; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--paper); color:var(--ink); font:17px/1.55 "Inter Tight",system-ui,sans-serif; }
+a { color:inherit; text-decoration:none; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 40px; }
+nav { display:flex; justify-content:space-between; padding:26px 0; font-size:15px; border-bottom:1px solid var(--line); }
+nav div { display:flex; gap:28px; color:var(--mut); }
+.hero { padding:96px 0 72px; display:grid; grid-template-columns:1fr 260px; gap:48px; align-items:end; border-bottom:1px solid var(--line); }
+.hero h1 { font:400 104px/0.95 "Instrument Serif",serif; letter-spacing:-.02em; }
+.hero h1 em { color:var(--acc); }
+.hero aside { color:var(--mut); font-size:15px; }
+.hero aside img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:4px; margin-bottom:14px; filter:grayscale(1) contrast(1.05); }
+.label { font-size:13px; text-transform:none; color:var(--mut); padding:40px 0 16px; display:flex; justify-content:space-between; }
+.index { list-style:none; border-top:1px solid var(--ink); }
+.index li { display:grid; grid-template-columns:60px 1fr 1fr 90px; gap:24px; padding:22px 0; border-bottom:1px solid var(--line); align-items:baseline; position:relative; cursor:pointer; }
+.index .n { color:var(--mut); font-size:14px; }
+.index h3 { font:400 40px/1 "Instrument Serif",serif; transition:transform .3s, color .3s; }
+.index li:hover h3 { transform:translateX(10px); color:var(--acc); }
+.index p { color:var(--mut); font-size:15px; }
+.index img { position:absolute; right:110px; top:50%; width:240px; aspect-ratio:4/3; object-fit:cover; border-radius:4px; opacity:0; transform:translateY(-50%) rotate(-3deg) scale(.9); transition:.35s; pointer-events:none; box-shadow:0 20px 40px rgba(0,0,0,.25); }
+.index li:hover img { opacity:1; transform:translateY(-50%) rotate(-3deg) scale(1); }
+.feature { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; padding:80px 0; border-bottom:1px solid var(--line); }
+.feature img { width:100%; border-radius:4px; }
+.feature h2 { font:400 56px/1 "Instrument Serif",serif; margin-bottom:24px; }
+.feature h4 { font-size:13px; font-weight:500; margin:22px 0 4px; }
+.feature p { color:#3d3b36; }
+.quote { padding:90px 0; text-align:center; border-bottom:1px solid var(--line); }
+.quote blockquote { font:italic 400 44px/1.15 "Instrument Serif",serif; max-width:900px; margin:0 auto 22px; }
+.quote cite { font-style:normal; color:var(--mut); font-size:15px; }
+.contact { padding:90px 0; display:flex; justify-content:space-between; align-items:end; }
+.contact h2 { font:400 88px/0.95 "Instrument Serif",serif; }
+.contact a { font-size:20px; border-bottom:1px solid var(--ink); }
+footer { padding:24px 0 40px; color:var(--mut); font-size:13px; display:flex; justify-content:space-between; }
+@media (max-width:760px){ .wrap{padding:0 20px} .hero{grid-template-columns:1fr; padding:56px 0} .hero h1{font-size:60px} .index li{grid-template-columns:36px 1fr} .index li p:last-of-type,.index .y{display:none} .feature{grid-template-columns:1fr} .contact{flex-direction:column; align-items:start; gap:20px} .contact h2{font-size:54px} .quote blockquote{font-size:30px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>Quan Nguyen</b><div><a href="#work">Work</a><a href="#case">Case study</a><a href="#contact">Contact</a></div></nav>
+  <header class="hero">
+    <h1>I build software with AI, <em>and I ship it.</em></h1>
+    <aside><img src="../../assets/profile.jpg" alt="Quan Nguyen">Student from Czechia. Websites, apps and tools made with Claude Code. Black belt in taekwondo, same discipline at the desk.</aside>
+  </header>
+  <div class="label" id="work"><span>Selected work</span><span>2026</span></div>
+  <ul class="index">
+    <li><span class="n">01</span><h3>Ticket tracker</h3><p>Phone app for a ticket reseller. Client work.</p><span class="y">2026</span><img src="../../mockups/out/ticket-tracker-trio.jpg" alt=""></li>
+    <li><span class="n">02</span><h3>Sauna Asia</h3><p>Four-page website for my family's restaurant.</p><span class="y">2026</span><img src="../../assets/projects/saunaasia.jpg" alt=""></li>
+    <li><span class="n">03</span><h3>Elektrolab</h3><p>3D electrostatics lab for my physics class.</p><span class="y">2026</span><img src="../../assets/projects/elektrolab.jpg" alt=""></li>
+    <li><span class="n">04</span><h3>Chord Hands</h3><p>Play chords with your hands through a webcam.</p><span class="y">2026</span><img src="../../assets/projects/chord-hands.jpg" alt=""></li>
+    <li><span class="n">05</span><h3>Night Racer</h3><p>3D racing game through a night city.</p><span class="y">2026</span><img src="../../assets/projects/night-racer.jpg" alt=""></li>
+  </ul>
+  <article class="feature" id="case">
+    <img src="../../mockups/out/ticket-tracker-ring.jpg" alt="Ticket tracker on a laptop">
+    <div>
+      <h2>A spreadsheet became a real app.</h2>
+      <h4>The problem</h4><p>My friend resells tickets. Every lot and sale lived in a spreadsheet, so he only knew his profit at the end of the month.</p>
+      <h4>What I built</h4><p>An installable phone app: log a lot in seconds, record each sale, see profit per month. It reads ticket emails, works offline and syncs between devices.</p>
+      <h4>What he got</h4><p>Profit, ROI and unsold stock at a glance. No more end-of-month spreadsheet.</p>
+    </div>
+  </article>
+  <section class="quote">
+    <blockquote>"Now I log a sale in ten seconds and I always know where I stand."</blockquote>
+    <cite>Ticket reseller, client</cite>
+  </section>
+  <section class="contact" id="contact"><h2>Have a small<br>project?</h2><a href="#">Write me an email</a></section>
+  <footer><span>© 2026 Quan Nguyen</span><span>Concept 02 · Editorial</span></footer>
+</div>
+</body>
+</html>

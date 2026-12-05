@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 04 · Swiss</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept 04 "Swiss": white, black, one red. Strict 12-column grid, huge tight type, no rounded
+   corners. Confident and different from every dark dev portfolio. */
+:root { --w:#fff; --k:#0a0a0a; --r:#e10600; --g:#8c8c8c; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--w); color:var(--k); font:16px/1.45 "Inter Tight",Helvetica,Arial,sans-serif; }
+a { color:inherit; text-decoration:none; }
+.g { display:grid; grid-template-columns:repeat(12,1fr); gap:0 20px; padding:0 28px; }
+header.g { padding-top:22px; padding-bottom:22px; border-bottom:2px solid var(--k); font-weight:500; }
+header .a { grid-column:1/4; } header .b { grid-column:4/9; color:var(--g); } header .c { grid-column:9/13; text-align:right; }
+.hero { padding-top:40px; padding-bottom:28px; }
+.hero h1 { grid-column:1/13; font-size:15.5vw; line-height:.8; font-weight:800; letter-spacing:-.065em; }
+.hero h1 span { color:var(--r); }
+.intro { padding-top:28px; padding-bottom:64px; border-bottom:2px solid var(--k); }
+.intro .n { grid-column:1/2; font-weight:700; color:var(--r); }
+.intro p { grid-column:2/8; font-size:28px; line-height:1.15; font-weight:500; letter-spacing:-.02em; }
+.intro img { grid-column:10/13; width:100%; aspect-ratio:1; object-fit:cover; filter:grayscale(1); }
+.row { padding-top:22px; padding-bottom:22px; border-bottom:1px solid var(--k); align-items:start; }
+.row .n { grid-column:1/2; font-weight:700; }
+.row h3 { grid-column:2/6; font-size:44px; font-weight:700; letter-spacing:-.04em; line-height:.95; }
+.row p { grid-column:6/9; color:#333; }
+.row .tag { grid-column:9/10; color:var(--g); font-size:14px; }
+.row img { grid-column:10/13; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.row.feat h3 { color:var(--r); }
+.case { padding-top:64px; padding-bottom:64px; border-bottom:2px solid var(--k); }
+.case h2 { grid-column:1/7; font-size:64px; font-weight:800; letter-spacing:-.05em; line-height:.9; }
+.case .cols { grid-column:7/13; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.case h4 { font-size:13px; font-weight:700; color:var(--r); margin-bottom:6px; }
+.case blockquote { grid-column:1/13; margin-top:56px; font-size:40px; font-weight:500; letter-spacing:-.03em; line-height:1.05; border-left:8px solid var(--r); padding-left:24px; }
+.case cite { display:block; font-size:15px; font-style:normal; color:var(--g); margin-top:12px; letter-spacing:0; }
+footer.g { padding-top:56px; padding-bottom:40px; }
+footer h2 { grid-column:1/9; font-size:88px; font-weight:800; letter-spacing:-.06em; line-height:.85; }
+footer h2 a { color:var(--r); }
+footer small { grid-column:9/13; align-self:end; text-align:right; color:var(--g); }
+@media (max-width:760px){ .g>*{grid-column:1/13 !important} .row img{margin-top:12px} .case .cols{grid-template-columns:1fr} footer h2{font-size:52px} .intro p{font-size:22px; margin:10px 0 20px} }
+</style>
+</head>
+<body>
+<header class="g"><span class="a">Quan Nguyen</span><span class="b">AI builder · Mladá Boleslav, CZ</span><span class="c">Available for small projects</span></header>
+<section class="g hero"><h1>Build.<br>Ship<span>.</span></h1></section>
+<section class="g intro"><span class="n">00</span><p>I turn ideas into websites, apps and tools with Claude Code, and I finish them. Five live projects so far, one built for a client.</p><img src="../../assets/profile.jpg" alt=""></section>
+<a class="g row feat" href="#case"><span class="n">01</span><h3>Ticket tracker</h3><p>Phone app for a ticket reseller. Lots, sales, monthly profit, email import.</p><span class="tag">Client</span><img src="../../mockups/out/ticket-tracker-trio.jpg" alt=""></a>
+<a class="g row" href="#"><span class="n">02</span><h3>Sauna Asia</h3><p>New website for my family's restaurant. Menu, sauna, contact.</p><span class="tag">Web</span><img src="../../assets/projects/saunaasia.jpg" alt=""></a>
+<a class="g row" href="#"><span class="n">03</span><h3>Elektrolab</h3><p>3D electrostatics lab matched to my physics notes.</p><span class="tag">3D</span><img src="../../assets/projects/elektrolab.jpg" alt=""></a>
+<a class="g row" href="#"><span class="n">04</span><h3>Night Racer</h3><p>Arcade racer through a neon city, in the browser.</p><span class="tag">Game</span><img src="../../assets/projects/night-racer.jpg" alt=""></a>
+<section class="g case" id="case">
+  <h2>Spreadsheet → app.</h2>
+  <div class="cols">
+    <div><h4>Problem</h4><p>Profit only known at month end, everything in a spreadsheet.</p></div>
+    <div><h4>Build</h4><p>Installable app, offline, synced, reads ticket emails.</p></div>
+    <div><h4>Result</h4><p>Profit, ROI and unsold stock at a glance.</p></div>
+    <div><h4>Stack</h4><p>HTML, JS, Supabase, Edge Function, 16 tests.</p></div>
+  </div>
+  <blockquote>"Now I log a sale in ten seconds and I always know where I stand."<cite>Ticket reseller, client</cite></blockquote>
+</section>
+<footer class="g"><h2>Got a project? <a href="#">Email me.</a></h2><small>© 2026 · Concept 04 · Swiss</small></footer>
+</body>
+</html>

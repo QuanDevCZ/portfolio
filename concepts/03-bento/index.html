@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 03 · Bento</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Concept 03 "Bento": the whole site on one screen as a grid of tiles, like a personal OS.
+   Numbers up front (projects shipped, client work, tests), work as tiles. Fast to scan. */
+:root { --bg:#0b0b0d; --tile:#141417; --line:rgba(255,255,255,.07); --ink:#f1f1f1; --mut:#8b8b93; --acc:#ff2e88; --ok:#3ddc84; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:15px/1.45 "Inter Tight",system-ui,sans-serif; padding:24px; }
+a { color:inherit; text-decoration:none; }
+.grid { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:12px; }
+.t { background:var(--tile); border:1px solid var(--line); border-radius:22px; padding:20px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; transition:transform .3s, border-color .3s; }
+.t:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.16); }
+.mono { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--mut); }
+.me { grid-column:span 2; grid-row:span 2; }
+.me img { width:64px; height:64px; border-radius:18px; object-fit:cover; }
+.me h1 { font-size:46px; line-height:1; letter-spacing:-.03em; font-weight:600; margin-top:auto; }
+.me p { color:var(--mut); margin-top:10px; max-width:420px; }
+.stat b { font-size:52px; font-weight:500; letter-spacing:-.04em; line-height:1; }
+.status { flex-direction:row; align-items:center; gap:12px; justify-content:flex-start; }
+.dot { width:10px; height:10px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 6px rgba(61,220,132,.15); }
+.img { padding:0; }
+.img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s; }
+.img:hover img { transform:scale(1.04); }
+.img span { position:absolute; left:14px; bottom:14px; background:rgba(0,0,0,.6); backdrop-filter:blur(8px); padding:6px 12px; border-radius:999px; font-size:13px; }
+.case { grid-column:span 2; grid-row:span 2; padding:0; }
+.case img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.case .cap { position:absolute; inset:auto 0 0 0; padding:22px; background:linear-gradient(transparent,rgba(0,0,0,.85)); }
+.case h2 { font-size:26px; font-weight:500; }
+.case p { color:#c9c9cf; max-width:460px; }
+.tall { grid-row:span 2; }
+.wide { grid-column:span 2; }
+.quote p { font-size:17px; }
+.cta { background:var(--ink); color:#000; grid-column:span 4; flex-direction:row; align-items:center; }
+.cta b { font-size:26px; font-weight:600; letter-spacing:-.02em; }
+.stack { display:flex; flex-wrap:wrap; gap:6px; }
+.stack i { font-style:normal; font-size:12px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; color:var(--mut); }
+.belt { background:linear-gradient(135deg,#141417 60%,#1d1d22); }
+.belt b { font-size:22px; font-weight:500; }
+.belt::after { content:""; position:absolute; right:-20px; top:44%; width:180px; height:18px; background:#000; border:1px solid #333; transform:rotate(-18deg); }
+@media (max-width:900px){ .grid{grid-template-columns:1fr 1fr} .me,.case{grid-column:span 2} }
+</style>
+</head>
+<body>
+<main class="grid">
+  <div class="t me"><img src="../../assets/profile.jpg" alt=""><div><h1>Quan Nguyen</h1><p>AI builder from Czechia. I make websites, apps and tools with Claude Code, and ship them.</p></div></div>
+  <div class="t status"><span class="dot"></span><div><b>Available</b><div class="mono">small projects · CZ / EN</div></div></div>
+  <div class="t stat"><span class="mono">live projects</span><b>5</b></div>
+  <a class="t img tall" href="#"><img src="../../mockups/out/ticket-tracker-plinth.jpg" alt=""><span>Ticket tracker</span></a>
+  <div class="t stat"><span class="mono">client apps</span><b>1</b></div>
+  <a class="t case" href="#"><img src="../../mockups/out/ticket-tracker-ring.jpg" alt=""><div class="cap"><span class="mono">client work</span><h2>From spreadsheet to app</h2><p>A ticket reseller now logs a sale in seconds and sees profit per month at a glance.</p></div></a>
+  <div class="t quote"><p>"I always know where I stand."</p><span class="mono">ticket reseller, client</span></div>
+  <a class="t img" href="#"><img src="../../assets/projects/saunaasia.jpg" alt=""><span>Sauna Asia</span></a>
+  <a class="t img" href="#"><img src="../../assets/projects/elektrolab.jpg" alt=""><span>Elektrolab</span></a>
+  <a class="t img" href="#"><img src="../../assets/projects/night-racer.jpg" alt=""><span>Night Racer</span></a>
+  <div class="t wide"><span class="mono">stack</span><div class="stack"><i>Claude Code</i><i>JavaScript</i><i>Three.js</i><i>Web Audio</i><i>Supabase</i><i>PWA</i><i>Node test runner</i></div></div>
+  <div class="t belt"><span class="mono">off screen</span><b>Taekwondo black belt</b></div>
+  <a class="t cta" href="#"><span class="mono" style="color:#555">contact</span><b>Start a project →</b></a>
+</main>
+<p class="mono" style="text-align:center;margin-top:18px">Concept 03 · Bento</p>
+</body>
+</html>
