@@ -363,7 +363,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Client work: ticket tracker case study */
 .case { padding: 12px 12px 20px; display: flex; flex-direction: column; }
-.case-shot { aspect-ratio: 4 / 3; object-position: center; margin-bottom: 16px; }
+.case-shot { aspect-ratio: 16 / 10; object-position: top; margin-bottom: 16px; }
 .case-head { display: flex; align-items: center; gap: 14px; padding: 0 4px; }
 .case-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px;
