@@ -437,3 +437,10 @@ html:has(.sheet[open]) { overflow: hidden; } /* the page behind doesn't scroll *
 @media (max-width: 560px) {
   .case-grid { grid-template-columns: 1fr; }
 }
+
+/* Services (2026-12-17): a case card without a screenshot. The proof row reuses the project
+   sheet hookup (.project[data-about]) but must not look or lift like a project card. */
+.services { padding: 4px 16px 22px; }
+.services .case-grid { margin-top: 0; border-top: 0; }
+.svc-proof.project { flex-direction: row; align-items: center; gap: 12px; padding: 0; background: none; border: 0; box-shadow: none; cursor: default; }
+.svc-proof.project:hover { transform: none; box-shadow: none; background: none; }
