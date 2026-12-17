@@ -123,11 +123,44 @@
         <h2 class="h2"><span class="h-chip"><svg class="icon"><use href="#i-grid"/></svg></span>Recent projects</h2>
         <a class="pill" href="https://github.com/QuanDevCZ" target="_blank" rel="noopener">See all</a>
       </div>
+      <!-- Each card: About opens the project's story in the sheet below (data-about = where the story lives). -->
       <div class="grid">
-        <a class="card project" href="https://quandevcz.github.io/resold-/" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/ticket-tracker.png" alt="OOS ticket tracker dashboard with monthly profit (demo data)" width="2880" height="1800" loading="lazy"><span class="row-title">OOS</span><span class="row-desc">A phone app for a ticket reseller. Every lot and sale in one place, profit per month at a glance.</span></a>
-        <a class="card project" href="https://quandevcz.github.io/saunaasia/" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/saunaasia.jpg" alt="Sauna Asia website homepage" width="960" height="720" loading="lazy"><span class="row-title">Sauna Asia</span><span class="row-desc">A new website for my family's restaurant. Menu, sauna and contact.</span></a>
-        <a class="card project" href="https://quandevcz.github.io/elektrolab/case-study.html" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/elektrolab.jpg" alt="Elektrolab: field lines between two charged plates in 3D" width="960" height="720" loading="lazy"><span class="row-title">Elektrolab</span><span class="row-desc">3D electrostatics lab built to match my physics class. Every notebook example is a passing test.</span></a>
-        <a class="card project" href="https://quandevcz.github.io/night-racer/" target="_blank" rel="noopener"><img class="shot ph" src="assets/projects/night-racer.jpg" alt="Night Racer start screen over a neon city" width="960" height="720" loading="lazy"><span class="row-title">Night Racer</span><span class="row-desc">A 3D racing game through a night city, right in the browser.</span></a>
+        <article class="card project" data-about="#case .case">
+          <img class="shot ph" src="assets/projects/ticket-tracker.png" alt="OOS ticket tracker dashboard with monthly profit (demo data)" width="2880" height="1800" loading="lazy">
+          <h3 class="row-title">OOS</h3>
+          <p class="row-desc">A phone app for a ticket reseller. Every lot and sale in one place, profit per month at a glance.</p>
+          <div class="project-actions">
+            <button class="pill about-project" type="button" aria-haspopup="dialog">About</button>
+            <a class="pill pill-ghost" href="https://quandevcz.github.io/resold-/" target="_blank" rel="noopener">Open <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card project" data-about="#about-saunaasia">
+          <img class="shot ph" src="assets/projects/saunaasia.jpg" alt="Sauna Asia website homepage" width="960" height="720" loading="lazy">
+          <h3 class="row-title">Sauna Asia</h3>
+          <p class="row-desc">A new website for my family's restaurant. Menu, sauna and contact.</p>
+          <div class="project-actions">
+            <button class="pill about-project" type="button" aria-haspopup="dialog">About</button>
+            <a class="pill pill-ghost" href="https://quandevcz.github.io/saunaasia/" target="_blank" rel="noopener">Open <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card project" data-about="#about-elektrolab">
+          <img class="shot ph" src="assets/projects/elektrolab.jpg" alt="Elektrolab: field lines between two charged plates in 3D" width="960" height="720" loading="lazy">
+          <h3 class="row-title">Elektrolab</h3>
+          <p class="row-desc">3D electrostatics lab built to match my physics class. Every notebook example is a passing test.</p>
+          <div class="project-actions">
+            <button class="pill about-project" type="button" aria-haspopup="dialog">About</button>
+            <a class="pill pill-ghost" href="https://quandevcz.github.io/elektrolab/" target="_blank" rel="noopener">Open <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card project" data-about="#about-nightracer">
+          <img class="shot ph" src="assets/projects/night-racer.jpg" alt="Night Racer start screen over a neon city" width="960" height="720" loading="lazy">
+          <h3 class="row-title">Night Racer</h3>
+          <p class="row-desc">A 3D racing game through a night city, right in the browser.</p>
+          <div class="project-actions">
+            <button class="pill about-project" type="button" aria-haspopup="dialog">About</button>
+            <a class="pill pill-ghost" href="https://quandevcz.github.io/night-racer/" target="_blank" rel="noopener">Open <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -162,6 +195,89 @@
     <p class="foot-small">Built by Quan Nguyen</p>
     <p class="foot-small">© 2026 Quan Nguyen. All rights reserved.</p>
   </footer>
+
+  <!-- Project stories, shown in #project-sheet. OOS reuses the Client work article above. -->
+  <template id="about-saunaasia">
+    <article class="case">
+      <img class="shot case-shot ph" src="assets/projects/saunaasia.jpg" alt="Sauna Asia homepage: Asian kitchen and Czech pub" width="960" height="720">
+      <div class="case-head">
+        <div class="row-body">
+          <span class="row-title">Sauna Asia · Restaurant website</span>
+          <span class="row-desc">A new website for my family's restaurant in Bělá pod Bezdězem.</span>
+        </div>
+      </div>
+      <dl class="case-grid">
+        <div><dt>The problem</dt><dd>The restaurant had an old site built in Framer, and the menu lived on a separate page of its own. It didn't feel like the place.</dd></div>
+        <div><dt>What I built</dt><dd>Four pages in Czech: home, sauna with the schedule and prices, menu and contact. The menu page reads every dish, price and allergen from one file.</dd></div>
+        <div><dt>Why I made it</dt><dd>It's my family's restaurant. It needed a site that looks like it, and I could build one.</dd></div>
+        <div><dt>The result</dt><dd>The whole menu and the sauna prices are easy to find on a phone, with the restaurant's own photos. When the menu changes, I edit one file and push.</dd></div>
+      </dl>
+      <ul class="case-tags" aria-label="Built with">
+        <li>4 pages</li><li>Menu from one file</li><li>Own photos</li><li>Works on a phone</li>
+      </ul>
+      <div class="case-links">
+        <a class="pill" href="https://quandevcz.github.io/saunaasia/" target="_blank" rel="noopener">Open the site</a>
+        <span class="case-note">The site is in Czech.</span>
+      </div>
+    </article>
+  </template>
+
+  <template id="about-elektrolab">
+    <article class="case">
+      <img class="shot case-shot ph" src="assets/projects/elektrolab.jpg" alt="Elektrolab: field lines between two charged plates in 3D" width="960" height="720">
+      <div class="case-head">
+        <div class="row-body">
+          <span class="row-title">Elektrolab · Physics study app</span>
+          <span class="row-desc">A 3D electrostatics lab built to match my physics class.</span>
+        </div>
+      </div>
+      <dl class="case-grid">
+        <div><dt>The problem</dt><dd>In our notebook, electrostatics is formulas and a few flat pictures. Field lines, field strength and work in a field are hard to imagine on paper.</dd></div>
+        <div><dt>What I built</dt><dd>A 3D lab where you drag charges and the force arrows, field lines and numbers update live. Five chapters in lesson order and all 15 notebook examples rebuilt as scenes.</dd></div>
+        <div><dt>Why I made it</dt><dd>I wanted something my class could actually use. So it had to match what we were taught: the same symbols, the same formulas, the same examples.</dd></div>
+        <div><dt>The result</dt><dd>Every notebook example is also an automated test. After rounding, the app has to show exactly the notebook's answer, or the test fails.</dd></div>
+      </dl>
+      <ul class="case-tags" aria-label="Built with">
+        <li>Three.js</li><li>84 tests</li><li>No dependencies</li><li>Works with a finger</li>
+      </ul>
+      <div class="case-links">
+        <a class="pill" href="https://quandevcz.github.io/elektrolab/" target="_blank" rel="noopener">Open the app</a>
+        <a class="pill pill-ghost" href="https://quandevcz.github.io/elektrolab/case-study.html" target="_blank" rel="noopener">Full case study</a>
+        <span class="case-note">The app is in Czech, made for my class.</span>
+      </div>
+    </article>
+  </template>
+
+  <template id="about-nightracer">
+    <article class="case">
+      <img class="shot case-shot ph" src="assets/projects/night-racer.jpg" alt="Night Racer start screen over a neon city" width="960" height="720">
+      <div class="case-head">
+        <div class="row-body">
+          <span class="row-title">Night Racer · Browser game</span>
+          <span class="row-desc">A 3D racing game through a night city, right in the browser.</span>
+        </div>
+      </div>
+      <dl class="case-grid">
+        <div><dt>The idea</dt><dd>A real racing game with nothing to download. A night city, three AI rivals, three laps.</dd></div>
+        <div><dt>What I built</dt><dd>The city, textures, lighting and every sound are made by code while you play. There are no asset files. You drift to refill boost, and the AI rivals overtake and recover when they get stuck.</dd></div>
+        <div><dt>Why I made it</dt><dd>I wanted to learn 3D and game development for real: car physics, AI drivers and sound, not just a spinning cube.</dd></div>
+        <div><dt>The result</dt><dd>It runs on a laptop with built-in graphics. The race logic also runs without a browser, so tests check that every AI car finishes three laps without crashing.</dd></div>
+      </dl>
+      <ul class="case-tags" aria-label="Built with">
+        <li>Three.js</li><li>Web Audio</li><li>Keyboard or gamepad</li><li>25 tests</li>
+      </ul>
+      <div class="case-links">
+        <a class="pill" href="https://quandevcz.github.io/night-racer/" target="_blank" rel="noopener">Play it</a>
+        <span class="case-note">Best on a computer. Press Enter to start.</span>
+      </div>
+    </article>
+  </template>
+
+  <!-- Project sheet: one dialog, filled with the story of the card whose About was pressed -->
+  <dialog class="sheet" id="project-sheet">
+    <button class="sheet-close" type="button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="sheet-body"></div>
+  </dialog>
 
   <script src="topo-background.js"></script>
   <script src="main.js"></script>

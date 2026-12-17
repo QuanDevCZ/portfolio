@@ -61,6 +61,52 @@ morphs.forEach(m => {
   });
 });
 
+// Project sheet: "About" on a card (or a click on the card itself) opens that
+// project's story in one shared <dialog>. data-about points at a <template>, or
+// for OOS at the Client work article, so its story is written only once.
+const sheet = document.getElementById('project-sheet');
+const sheetBody = sheet.querySelector('.sheet-body');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let sheetTimer = 0;
+let sheetOpener = null; // the card's About button: focus goes back there on close
+
+function openSheet(card) {
+  const src = document.querySelector(card.dataset.about);
+  if (!src) return;
+  clearTimeout(sheetTimer);
+  sheetBody.replaceChildren(src.content ? src.content.cloneNode(true) : src.cloneNode(true));
+  const title = sheetBody.querySelector('.row-title');
+  sheet.setAttribute('aria-label', title ? title.textContent : 'Project');
+  closeAll();
+  sheetOpener = card.querySelector('.about-project');
+  if (!sheet.open) sheet.showModal(); // focuses the close button
+  sheetBody.scrollTop = 0;
+  void sheet.offsetWidth; // commit the hidden start state, so the fade-in always runs
+  sheet.classList.add('is-open');
+}
+
+// Fade + slide out first, then really close. Reduced motion has no transition to wait for.
+function closeSheet() {
+  if (!sheet.open) return;
+  sheet.classList.remove('is-open');
+  clearTimeout(sheetTimer);
+  if (reduceMotion.matches) { sheet.close(); return; }
+  sheetTimer = setTimeout(() => sheet.close(), 320);
+}
+
+document.querySelectorAll('.project[data-about]').forEach(card => {
+  card.querySelector('.about-project').addEventListener('click', () => openSheet(card));
+  card.addEventListener('click', e => { if (!e.target.closest('a, button')) openSheet(card); });
+});
+sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); }); // Esc
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); }); // the dimmed backdrop
+sheet.addEventListener('close', () => {
+  sheet.classList.remove('is-open');
+  sheetBody.replaceChildren();
+  if (sheetOpener) sheetOpener.focus({ preventScroll: true });
+});
+
 // Contact form: sent through Web3Forms (free, delivers to my Gmail), so the
 // visitor stays on the page. Until the key is set, or if the request fails,
 // fall back to opening the visitor's email app with the message filled in.
