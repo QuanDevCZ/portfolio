@@ -176,3 +176,41 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll();
 });
+
+// Testimonials carousel: the active slide sits centred, neighbours peek in blurred.
+// Arrows loop through the slides and stay disabled while there is only one.
+(() => {
+  const root = document.getElementById('testimonials');
+  if (!root) return;
+  const viewport = root.querySelector('.t-viewport');
+  const track = root.querySelector('.t-track');
+  const slides = [...track.children];
+  const prev = root.querySelector('.t-prev');
+  const next = root.querySelector('.t-next');
+  let index = 0;
+
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      s.classList.toggle('is-active', n === index);
+      s.setAttribute('aria-hidden', String(n !== index));
+    });
+    const s = slides[index];
+    const x = viewport.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
+    track.style.transform = `translateX(${x}px)`;
+  }
+
+  const single = slides.length < 2;
+  prev.disabled = next.disabled = single;
+  viewport.classList.toggle('is-multi', !single);
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  slides.forEach((s, n) => s.addEventListener('click', () => { if (n !== index) show(n); }));
+  root.addEventListener('keydown', e => {
+    if (single) return;
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  window.addEventListener('resize', () => show(index));
+  show(0);
+})();
